@@ -2790,4 +2790,23 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;setTi
 b.querySelector('.pri').onclick=function(){if(dp){dp.prompt();dp=null}b.classList.remove('on')};
 addEventListener('appinstalled',function(){b.classList.remove('on');toast('✅ ইনস্টল সম্পন্ন')});
 })();
-</script></body><script src="social.js?v=8"></script></html>
+</script><style id="fixlayout">
+/* বাড়তি ভাসমান বাটন সরানো */
+#xfab,#neonb,#upb{display:none!important}
+/* বাকি ৩টা বাটন একই কলামে, নিচের নেভের ওপরে */
+#fab,#xxf,#xyf{left:auto!important;right:10px!important;width:42px!important;height:42px!important;font-size:19px!important;padding:0!important;opacity:.92;z-index:30!important}
+#fab{bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
+#xxf{bottom:calc(132px + env(safe-area-inset-bottom,0px))!important}
+#xyf{bottom:calc(180px + env(safe-area-inset-bottom,0px))!important}
+/* কোনো শিট/পপআপ খোলা থাকলে ভাসমান বাটন লুকাবে */
+body:has(.ov) #fab,body:has(.ov) #xxf,body:has(.ov) #xyf,body:has(#xo.on) #fab,body:has(#xo.on) #xxf,body:has(#xo.on) #xyf,body:has(#xxo) #fab,body:has(#xxo) #xxf,body:has(#xxo) #xyf,body:has(#xyo) #fab,body:has(#xyo) #xxf,body:has(#xyo) #xyf{display:none!important}
+/* শিট নেভের ওপরে, বন্ধ/ব্যাক বাটন সবসময় দেখা যাবে */
+.ov{z-index:10050!important;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))!important}
+.ov .sh,.ov .cb{max-height:calc(100vh - 40px - env(safe-area-inset-bottom,0px))!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch}
+#xo,#xxo,#xyo{padding-bottom:0!important}
+#xo>*,#xxo>*,#xyo>*{max-height:92vh;overflow-y:auto;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))!important}
+/* পেজের নিচের অংশ নেভে ঢাকা পড়বে না */
+#app{padding-bottom:calc(130px + env(safe-area-inset-bottom,0px))!important}
+.tkr{display:none!important}
+</style>
+</body><script src="social.js?v=8"></script></html>
